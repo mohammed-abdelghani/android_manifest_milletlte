@@ -14,7 +14,7 @@
 | `arrow` | `https://github.com/ArrowOS` | https://review.arrowos.net/ | refs/heads/arrow-10.0 |
 | `ArrowOS-Devices` | `https://github.com/ArrowOS-Devices` | https://review.arrowos.net/ | refs/heads/arrow-10.0 |
 
-The `<default>` element sets `revision="refs/tags/android-10.0.0_r41"`, `remote="aosp", `sync-c="true"`, `sync-j="4"`, mirroring the upstream ArrowOS 10 manifest convention; projects that need a different base override `revision` per project or in the included snippets.
+The `<default>` element sets `revision="refs/tags/android-10.0.0_r41"`, `remote="aosp"`, `sync-c="true"`, `sync-j="4"`, mirroring the upstream ArrowOS 10 manifest convention; projects that need a different base override `revision` per project or in the included snippets.
 
 ## Includes and hooks
 
