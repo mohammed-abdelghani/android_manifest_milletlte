@@ -15,7 +15,7 @@
 | `aosp` | `https://android.googlesource.com` | android-review.googlesource.com | refs/tags/android-10.0.0_r41 |
 | `e-priv` | `ssh://git@gitlab.e.foundation:2222` | — | v1-q |
 
-The `<default>` element sets `revision="refs/heads/lineage-17.1"`, `remote="github", `sync-c="true"`, `sync-j="4"`, mirroring the upstream /e/OS manifest convention; projects that need a different base override `revision` per project or in the included snippets.
+The `<default>` element sets `revision="refs/heads/lineage-17.1"`, `remote="github"`, `sync-c="true"`, `sync-j="4"`, mirroring the upstream /e/OS manifest convention; projects that need a different base override `revision` per project or in the included snippets.
 
 ## Includes and hooks
 
