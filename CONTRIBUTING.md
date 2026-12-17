@@ -14,11 +14,11 @@ Submit changes as pull requests to the GitHub repository (`github.com/mohammed-a
 - Keep `default.xml` well-formed XML; verify with `python3 -c 'import xml.dom.minidom; xml.dom.minidom.parse("default.xml")'` (and the same for each file under `snippets/`).
 - Project entries need `path`, `name`, and where applicable `remote`, `revision`, `groups`, `clone-depth`, `copyfile`/`linkfile` children.
 - The milletlte section lives in `snippets/milletlte.xml`, included last; keep device-tree/kernel/vendor entries together.
-- Do not pin projects to untested revisions; prefer upstream Pixel Experience 10/AOSP branches.
+- Do not pin projects to untested revisions; prefer upstream Pixel Experience/AOSP branches.
 
 ## Commit style
 
-Follow the existing history: short imperative subjects such as `manifest: Pixel Experience 10 for milletlte`.
+Follow the existing history: short imperative subjects such as `manifest: Pixel Experience for milletlte`.
 
 ---
 
@@ -37,10 +37,10 @@ Follow the existing history: short imperative subjects such as `manifest: Pixel 
 - حافظ على أن `default.xml` ملف XML سليم البنية؛ تحقق عبر `python3 -c 'import xml.dom.minidom; xml.dom.minidom.parse("default.xml")'` (‏والأمر نفسه لكل ملف تحت `snippets/`).
 - تحتاج مدخلات المشاريع إلى `path` و`name` وحيثما ينطبق `remote` و`revision` و`groups` و`clone-depth` وعناصر `copyfile`/`linkfile` الفرعية.
 - يوجد قسم milletlte في `snippets/milletlte.xml` المُضمَّن أخيرًا؛ أبقِ مدخلات شجرة الجهاز/النواة/المورد معًا.
-- لا تثبّت المشاريع على مراجعات غير مختبرة؛ فضّل فروع Pixel Experience 10/AOSP المنبعية.
+- لا تثبّت المشاريع على مراجعات غير مختبرة؛ فضّل فروع Pixel Experience/AOSP المنبعية.
 
 ## أسلوب الالتزامات
 
-اتبع السجل الحالي: عناوين أمرية قصيرة مثل `manifest: Pixel Experience 10 for milletlte`.
+اتبع السجل الحالي: عناوين أمرية قصيرة مثل `manifest: Pixel Experience for milletlte`.
 
 </div>
