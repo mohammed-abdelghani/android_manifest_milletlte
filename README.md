@@ -24,7 +24,7 @@ This repository contains the `repo`-tool manifest for a ArrowOS 11 (Android 11) 
 
 - ArrowOS 11 platform sources via the included snippet files (`remove.xml`; `arrow.xml`).
 - Milletlte device set on `arrowos-11` branches: device trees, kernel, and vendor repositories.
-- Hardware support dependencies (`msm8226-common`, `qcom-common`, `hardware/samsung`, `timekeep`) pinned to `refs/heads/arrowos-11`, `refs/heads/lineage-18.1`.
+- Hardware support dependencies (`msm8226-common`, `qcom-common`, `hardware/samsung`, `timekeep`) pinned to `refs/heads/lineage-18.1`.
 
 See [docs/01-architecture.md](docs/01-architecture.md) for the manifest structure.
 
@@ -126,7 +126,7 @@ ArrowOS 11 for the base manifest structure and platform repositories; LineageOS 
 
 - مصادر منصة ArrowOS 11 عبر ملفات snippets المضمّنة (`remove.xml`; `arrow.xml`).
 - مجموعة أجهزة milletlte على فروع `arrowos-11`: أشجار الأجهزة والنواة ومستودعات المورد.
-- تبعيات دعم العتاد ‏(`msm8226-common` و`qcom-common` و`hardware/samsung` و`timekeep`) مثبتة على `refs/heads/arrowos-11`, `refs/heads/lineage-18.1`.
+- تبعيات دعم العتاد ‏(`msm8226-common` و`qcom-common` و`hardware/samsung` و`timekeep`) مثبتة على `refs/heads/lineage-18.1`.
 
 راجع [docs/01-architecture.md](docs/01-architecture.md) لهيكل الـ manifest.
 

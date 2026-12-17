@@ -17,7 +17,7 @@
 | `ArrowOS-Devices` | `https://github.com/ArrowOS-Devices` | https://review.arrowos.net/ | refs/heads/arrow-11.0 |
 | `arrow-gitlab` | `https://gitlab.com/arrowos-project` | https://review.arrowos.net/ | refs/heads/arrow-11.0 |
 
-The `<default>` element sets `revision="refs/tags/android-11.0.0_r46"`, `remote="aosp", `sync-c="true"`, `sync-j="4"`, mirroring the upstream ArrowOS 11 manifest convention; projects that need a different base override `revision` per project or in the included snippets.
+The `<default>` element sets `revision="refs/tags/android-11.0.0_r46"`, `remote="aosp"`, `sync-c="true"`, `sync-j="4"`, mirroring the upstream ArrowOS 11 manifest convention; projects that need a different base override `revision` per project or in the included snippets.
 
 ## Includes and hooks
 
