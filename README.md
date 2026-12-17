@@ -24,7 +24,7 @@ This repository contains the `repo`-tool manifest for a Pixel Experience (Androi
 
 - Pixel Experience platform sources via the included snippet files (`snippets/remove.xml`; `snippets/lineage.xml`; `snippets/pixel.xml`).
 - Milletlte device set on `pe-10` branches: device trees, kernel, and vendor repositories.
-- Hardware support dependencies (`msm8226-common`, `qcom-common`, `hardware/samsung`, `timekeep`) pinned to `refs/heads/lineage-17.1`, `refs/heads/pe-10`.
+- Hardware support dependencies (`msm8226-common`, `qcom-common`, `hardware/samsung`, `timekeep`) pinned to `refs/heads/lineage-17.1`.
 
 See [docs/01-architecture.md](docs/01-architecture.md) for the manifest structure.
 
@@ -126,7 +126,7 @@ Pixel Experience for the base manifest structure and platform repositories; Line
 
 - مصادر منصة Pixel Experience عبر ملفات snippets المضمّنة (`snippets/remove.xml`; `snippets/lineage.xml`; `snippets/pixel.xml`).
 - مجموعة أجهزة milletlte على فروع `pe-10`: أشجار الأجهزة والنواة ومستودعات المورد.
-- تبعيات دعم العتاد ‏(`msm8226-common` و`qcom-common` و`hardware/samsung` و`timekeep`) مثبتة على `refs/heads/lineage-17.1`, `refs/heads/pe-10`.
+- تبعيات دعم العتاد ‏(`msm8226-common` و`qcom-common` و`hardware/samsung` و`timekeep`) مثبتة على `refs/heads/lineage-17.1`.
 
 راجع [docs/01-architecture.md](docs/01-architecture.md) لهيكل الـ manifest.
 

@@ -12,7 +12,7 @@
 | `aosp` | `https://android.googlesource.com` | https://android-review.googlesource.com/ | — |
 | `github` | `https://github.com/` | — | — |
 
-The `<default>` element sets `revision="refs/tags/android-10.0.0_r41"`, `remote="aosp", `sync-c="true"`, `sync-j="4"`, mirroring the upstream Pixel Experience manifest convention; projects that need a different base override `revision` per project or in the included snippets.
+The `<default>` element sets `revision="refs/tags/android-10.0.0_r41"`, `remote="aosp"`, `sync-c="true"`, `sync-j="4"`, mirroring the upstream Pixel Experience manifest convention; projects that need a different base override `revision` per project or in the included snippets.
 
 ## Includes and hooks
 
