@@ -13,7 +13,7 @@
 | `github` | `https://github.com/` | — | — |
 | `gitlab` | `https://gitlab.com` | — | — |
 
-The `<default>` element sets `revision="refs/tags/android-11.0.0_r46"`, `remote="aosp", `sync-c="true"`, `sync-j="4"`, mirroring the upstream Pixel Experience Plus manifest convention; projects that need a different base override `revision` per project or in the included snippets.
+The `<default>` element sets `revision="refs/tags/android-11.0.0_r46"`, `remote="aosp"`, `sync-c="true"`, `sync-j="4"`, mirroring the upstream Pixel Experience Plus manifest convention; projects that need a different base override `revision` per project or in the included snippets.
 
 ## Includes and hooks
 
