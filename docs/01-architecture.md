@@ -13,7 +13,7 @@
 | `private` | `ssh://git@github.com` | — | — |
 | `aosp` | `https://android.googlesource.com` | android-review.googlesource.com | refs/tags/android-11.0.0_r46 |
 
-The `<default>` element sets `revision="refs/heads/lineage-18.1"`, `remote="github", `sync-c="true"`, `sync-j="4"`, mirroring the upstream Evolution X manifest convention; projects that need a different base override `revision` per project or in the included snippets.
+The `<default>` element sets `revision="refs/heads/lineage-18.1"`, `remote="github"`, `sync-c="true"`, `sync-j="4"`, mirroring the upstream Evolution X manifest convention; projects that need a different base override `revision` per project or in the included snippets.
 
 ## Includes and hooks
 
