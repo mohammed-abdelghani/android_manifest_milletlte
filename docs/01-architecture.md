@@ -16,7 +16,7 @@
 | `crdroid-gitlab` | `https://gitlab.com/` | — | refs/heads/11.0 |
 | `los` | `https://github.com/` | — | — |
 
-The `<default>` element sets `revision="refs/heads/lineage-18.1"`, `remote="github", `sync-c="true"`, `sync-j="4"`, mirroring the upstream crDroid 11 manifest convention; projects that need a different base override `revision` per project or in the included snippets.
+The `<default>` element sets `revision="refs/heads/lineage-18.1"`, `remote="github"`, `sync-c="true"`, `sync-j="4"`, mirroring the upstream crDroid 11 manifest convention; projects that need a different base override `revision` per project or in the included snippets.
 
 ## Includes and hooks
 
