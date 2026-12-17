@@ -5,7 +5,7 @@
 <a id="english"></a>
 ## English
 
-Repo manifest for building Evolution X on the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletlte).
+Repo manifest for building Evolution X on the Samsung Galaxy Tab 4 8.0 LTE (milletlte).
 
 [العربية](#arabic)
 
@@ -13,9 +13,7 @@ Repo manifest for building Evolution X on the Samsung Galaxy Tab 4 8.0 Wi-Fi (mi
 
 ## Overview
 
-This repository contains the `repo`-tool manifest for a Evolution X (Android 10) source tree for `milletlte`. `default.xml` mirrors the upstream Evolution X manifest and appends `snippets/milletlte.xml`, which pulls the Samsung device trees, the milletlte kernel, and the vendor repositories from `github.com/mohammed-abdelghani` on their `evox-10` branches, plus the hardware-support dependencies from the LineageOS mirrors.
-
-Other branches carry the other ROM manifests: `main` is the generic Android manifest and `lineage-17.1` is the LineageOS 18.1 manifest.
+This repository contains the `repo`-tool manifest for an Evolution X (Android 10) source tree for `milletlte`. `default.xml` mirrors the upstream Evolution X manifest and includes `snippets/milletlte.xml`, which pulls the Samsung device trees, the milletlte kernel, and the vendor repositories from `github.com/mohammed-abdelghani` on their `evox-10` branches, plus the hardware-support dependencies from the LineageOS mirrors. Each ROM branch of this repository carries the matching upstream ROM manifest (`main` is the generic Android manifest; `arrowos-*`, `crdroid-*`, `eos-*`, `lineage-*`, and `pe-*` mirror their respective upstream manifests).
 
 ## Status and verification scope
 
@@ -24,8 +22,8 @@ Other branches carry the other ROM manifests: `main` is the generic Android mani
 
 ## Features
 
-- Evolution X platform sources via the `evox` and `evox` remotes (Evolution X's own repositories at `11.0`).
-- LineageOS 18.1 base projects via `snippets/lineage.xml`, matching Evolution X's upstream base.
+- Evolution X platform sources via `snippets/evox.xml` plus AOSP projects on the `aosp` remote (`android.googlesource.com`).
+- LineageOS base projects via `snippets/lineage.xml`, matching Evolution X's upstream base.
 - Milletlte device set on `evox-10` branches: device trees, kernel, and vendor repositories.
 - Hardware support dependencies (`msm8226-common`, `qcom-common`, `hardware/samsung`, `timekeep`) pinned to their `lineage-17.1` branches.
 
@@ -46,7 +44,7 @@ flowchart LR
 
 | Device (codename / model) | SoC | Architecture | DTS file (kernel repo) | defconfig (kernel repo) | UART / console | Storage | Build verified | Runtime verified | Hardware status |
 | ------------------------- | --- | ------------ | ---------------------- | ----------------------- | -------------- | ------- | -------------- | ---------------- | --------------- |
-| milletlte / SM-T335 (Tab 4 8.0 Wi-Fi) | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-milletlteeur-r00.dts` | `arch/arm/configs/evolution_milletlte_defconfig` | Not documented | eMMC | No — sync not run | No | Not tested |
+| milletlte / SM-T335 (Tab 4 8.0 LTE) | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8926-sec-milletlte-r00.dts` | `arch/arm/configs/evolution_milletlte_defconfig` | Not documented | eMMC | No — sync not run | No | Not tested |
 
 ## Getting started
 
@@ -79,7 +77,7 @@ Add or pin projects in `snippets/milletlte.xml`; keep the milletlte section grou
 ## Known limitations
 
 - `repo sync` was not executed; the full tree set is large and requires substantial disk space.
-- The `github` remote uses a relative fetch (`..`), which resolves against this repository's URL on GitHub; cloning the manifest elsewhere requires adjusting the fetch URL.
+- The `github` remote fetches `https://github.com/`; project names carry the `mohammed-abdelghani/` or `LineageOS/` org prefix explicitly.
 - The hardware-support dependencies are only published on `lineage-17.1` branches upstream; they are pinned explicitly in `snippets/milletlte.xml`.
 - Whether the resulting tree builds a bootable Evolution X image for `milletlte` is unverified; the device trees derive from the LineageOS 18.1 port.
 
@@ -115,15 +113,13 @@ Evolution X for the base manifest structure and platform repositories; LineageOS
 
 ## العربية
 
-ملف manifest لأداة `repo` لبناء Evolution X على Samsung Galaxy Tab 4 8.0 Wi-Fi (‏milletlte‏).
+ملف manifest لأداة `repo` لبناء Evolution X على Samsung Galaxy Tab 4 8.0 LTE (‏milletlte‏).
 
 [English](#english)
 
 ## نظرة عامة
 
 يحتوي هذا المستودع على ملف manifest لأداة `repo` لشجرة مصدر Evolution X (أندرويد 11) لـ `milletlte`. يعكس `default.xml` ملف manifest الخاص بـ Evolution X في المنبع ثم يُلحق `snippets/milletlte.xml` الذي يسحب أشجار أجهزة Samsung ومستودع نواة milletlte ومستودعات المورد من `github.com/mohammed-abdelghani` على فروع `evox-10`، إضافة إلى تبعيات دعم العتاد من مرايا LineageOS.
-
-وتوجد manifests لأنظمة ROM أخرى على فروع مستقلة: فرع `main` هو الـ manifest العام لأندرويد، وفرع `lineage-17.1` هو manifest الخاص بـ LineageOS 18.1.
 
 ## حالة المشروع ونطاق التحقق
 
@@ -159,7 +155,7 @@ Evolution X for the base manifest structure and platform repositories; LineageOS
 
 | الجهاز (الاسم الرمزي / الطراز) | المعالج | المعمارية | ملف DTS (مستودع النواة) | defconfig (مستودع النواة) | UART / وحدة التحكم | التخزين | التحقق من البناء | التحقق من التشغيل | حالة العتاد الفعلي |
 | ----------------------------- | ------ | --------- | ---------------------- | ------------------------ | ------------------ | ------- | ---------------- | ----------------- | ----------------- |
-| milletlte / SM-T335 (‏Tab 4 8.0 Wi-Fi) | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-milletlteeur-r00.dts` | `arch/arm/configs/evolution_milletlte_defconfig` | غير موثّق | eMMC | لا — المزامنة لم تُنفَّذ | لا | لم يُختبر |
+| milletlte / SM-T335 (‏Tab 4 8.0 LTE) | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8926-sec-milletlte-r00.dts` | `arch/arm/configs/evolution_milletlte_defconfig` | غير موثّق | eMMC | لا — المزامنة لم تُنفَّذ | لا | لم يُختبر |
 
 ## البدء السريع
 
