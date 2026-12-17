@@ -13,19 +13,18 @@ Repo manifest for building Evolution X on the Samsung Galaxy Tab 4 8.0 LTE (mill
 
 ## Overview
 
-This repository contains the `repo`-tool manifest for an Evolution X (Android 10) source tree for `milletlte`. `default.xml` mirrors the upstream Evolution X manifest and includes `snippets/milletlte.xml`, which pulls the Samsung device trees, the milletlte kernel, and the vendor repositories from `github.com/mohammed-abdelghani` on their `evox-10` branches, plus the hardware-support dependencies from the LineageOS mirrors. Each ROM branch of this repository carries the matching upstream ROM manifest (`main` is the generic Android manifest; `arrowos-*`, `crdroid-*`, `eos-*`, `lineage-*`, and `pe-*` mirror their respective upstream manifests).
+This repository contains the `repo`-tool manifest for a Evolution X (Android 10) source tree for `milletlte`. `default.xml` mirrors the upstream Evolution X manifest and includes `snippets/milletlte.xml`, which pulls the Samsung device trees, the milletlte kernel, and the vendor repositories from `github.com/mohammed-abdelghani` on their `evox-10` branches, plus the hardware-support dependencies from the LineageOS mirrors. Each branch of this repository carries the matching upstream ROM manifest (`main` is the generic Android manifest; the other branches mirror their respective upstream manifests).
 
 ## Status and verification scope
 
-- Verified in this repository: all four XML files parse cleanly (`python3 -c 'import xml.dom.minidom; xml.dom.minidom.parse(...)'`) and the milletlte projects are pinned to `refs/heads/evox-10`.
-- Not verified: `repo init`/`repo sync` (the `repo` tool is not installed on the documentation machine), resolution of the Evolution X remotes at sync time, and any build. No hardware was attached.
+- Verified in this repository: all XML files parse cleanly (`xml.dom.minidom`) and the milletlte projects are pinned to `refs/heads/evox-10`.
+- Not verified: `repo init`/`repo sync` (the `repo` tool is not installed on the documentation machine), resolution of the upstream remotes at sync time, and any build. No hardware was attached.
 
 ## Features
 
-- Evolution X platform sources via `snippets/evox.xml` plus AOSP projects on the `aosp` remote (`android.googlesource.com`).
-- LineageOS base projects via `snippets/lineage.xml`, matching Evolution X's upstream base.
+- Evolution X platform sources via the included snippet files (`snippets/lineage.xml`; `snippets/evox.xml`).
 - Milletlte device set on `evox-10` branches: device trees, kernel, and vendor repositories.
-- Hardware support dependencies (`msm8226-common`, `qcom-common`, `hardware/samsung`, `timekeep`) pinned to their `lineage-17.1` branches.
+- Hardware support dependencies (`msm8226-common`, `qcom-common`, `hardware/samsung`, `timekeep`) pinned to `refs/heads/evox-10`, `refs/heads/lineage-17.1`.
 
 See [docs/01-architecture.md](docs/01-architecture.md) for the manifest structure.
 
@@ -61,11 +60,9 @@ These commands were not executed in this environment (`repo` is not installed). 
 
 ```
 android_manifest_milletlte/
-├── default.xml              # Evolution X manifest + milletlte include
+├── default.xml              # Evolution X manifest + milletlte includes
 ├── snippets/
-│   ├── evox.xml          # Evolution X platform overrides
-│   ├── lineage.xml          # LineageOS 18.1 base additions
-│   └── milletlte.xml       # milletlte device set
+│   └── milletlte.xml        # milletlte device set
 ├── docs/                    # project documentation
 └── scripts/                 # check-docs.sh tooling
 ```
@@ -77,9 +74,8 @@ Add or pin projects in `snippets/milletlte.xml`; keep the milletlte section grou
 ## Known limitations
 
 - `repo sync` was not executed; the full tree set is large and requires substantial disk space.
-- The `github` remote fetches `https://github.com/`; project names carry the `mohammed-abdelghani/` or `LineageOS/` org prefix explicitly.
-- The hardware-support dependencies are only published on `lineage-17.1` branches upstream; they are pinned explicitly in `snippets/milletlte.xml`.
-- Whether the resulting tree builds a bootable Evolution X image for `milletlte` is unverified; the device trees derive from the LineageOS 18.1 port.
+- The hardware-support dependencies are only published on `lineage-17.1`/`lineage-18.1` branches upstream; they are pinned explicitly in `snippets/milletlte.xml`.
+- Whether the resulting tree builds a bootable Evolution X image for `milletlte` is unverified; the device trees derive from the LineageOS port.
 
 ## Safety and disclaimer
 
@@ -103,7 +99,7 @@ The manifest XML files carry no license headers; this documentation is provided 
 
 ## Credits
 
-Evolution X for the base manifest structure and platform repositories; LineageOS for the 18.1 base the port derives from; the milletlte device repositories for the device-specific projects.
+Evolution X for the base manifest structure and platform repositories; LineageOS for the base the port derives from; the milletlte device repositories for the device-specific projects.
 
 ---
 
@@ -119,36 +115,35 @@ Evolution X for the base manifest structure and platform repositories; LineageOS
 
 ## نظرة عامة
 
-يحتوي هذا المستودع على ملف manifest لأداة `repo` لشجرة مصدر Evolution X (أندرويد 11) لـ `milletlte`. يعكس `default.xml` ملف manifest الخاص بـ Evolution X في المنبع ثم يُلحق `snippets/milletlte.xml` الذي يسحب أشجار أجهزة Samsung ومستودع نواة milletlte ومستودعات المورد من `github.com/mohammed-abdelghani` على فروع `evox-10`، إضافة إلى تبعيات دعم العتاد من مرايا LineageOS.
+يحتوي هذا المستودع على ملف manifest لأداة `repo` لشجرة مصدر Evolution X ‏(أندرويد 10)‏ الخاصة بـ `milletlte`. يعكس `default.xml` الـ manifest المنبع الخاص بـ Evolution X ويضمّن `snippets/milletlte.xml` الذي يسحب أشجار أجهزة Samsung ومستودع نواة milletlte ومستودعات المورد من `github.com/mohammed-abdelghani` على فروع `evox-10`، بالإضافة إلى تبعيات دعم العتاد من مرايا LineageOS. ويحمل كل فرع من فروع هذا المستودع الـ manifest المنبع المطابق (‏فرع `main` هو الـ manifest العام لأندرويد؛ وباقي الفروع تعكس manifests المنبع الخاصة بها).
 
 ## حالة المشروع ونطاق التحقق
 
-- تم التحقق في هذا المستودع: أن ملفات XML الأربعة تُحلَّل بنجاح (`python3 -c 'import xml.dom.minidom; xml.dom.minidom.parse(...)'`) وأن مشاريع milletlte مثبتة على `refs/heads/evox-10`.
-- لم يتم التحقق من: `repo init`/`repo sync` (‏أداة `repo` غير مثبتة على جهاز التوثيق)، وحلّ أجهزة Evolution X البعيدة وقت المزامنة، وأي بناء. لم يُوصَل عتاد.
+- تم التحقق في هذا المستودع: ملفات XML كلها تُحلَّل بنجاح (`xml.dom.minidom`)، ومشاريع milletlte مثبتة على `refs/heads/evox-10`.
+- لم يتم التحقق من: `repo init`/`repo sync` (‏أداة `repo` غير مثبتة على جهاز التوثيق)، وحل devices المنبع وقت المزامنة، وأي بناء. لم يُوصَل عتاد.
 
 ## المزايا
 
-- مصادر منصة Evolution X عبر الجهازين `evox` و`evox` (‏مستودعات Evolution X على `11.0`).
-- مشاريع قاعدة LineageOS 18.1 عبر `snippets/lineage.xml`، بما يطابق قاعدة Evolution X في المنبع.
+- مصادر منصة Evolution X عبر ملفات snippets المضمّنة (`snippets/lineage.xml`; `snippets/evox.xml`).
 - مجموعة أجهزة milletlte على فروع `evox-10`: أشجار الأجهزة والنواة ومستودعات المورد.
-- تبعيات دعم العتاد (`msm8226-common` و`qcom-common` و`hardware/samsung` و`timekeep`) مثبتة على فروع `lineage-17.1`.
+- تبعيات دعم العتاد ‏(`msm8226-common` و`qcom-common` و`hardware/samsung` و`timekeep`) مثبتة على `refs/heads/evox-10`, `refs/heads/lineage-17.1`.
 
 راجع [docs/01-architecture.md](docs/01-architecture.md) لهيكل الـ manifest.
 
 ## المعمارية
 
 ```
-+---------------------+        +--------------------------+        +----------------------+
-| repo init -u <this> | -----> | synced source tree       | -----> | lunch                |
-|   -b evox-10     |        | (Evolution X + device set)   |        | evolution_milletlte   |
-+---------------------+        +--------------------------+        +----------+-----------+
-                                                                            |
-                                              +-----------------------------+-----------------------------+
-                                              |                             |                             |
-                                     +--------v---------+          +--------v---------+          +--------v---------+
-                                     | device/samsung/  |          | kernel/          |          | vendor/samsung/  |
-                                     | milletlte*      |          | milletlte       |          | milletlte*     |
-                                     +------------------+          +------------------+          +------------------+
+repo init -u <هذا المستودع> -b evox-10
+        |
+        v
++---------------------------+      +----------------------+
+| شجرة مصدر متزامَنة        | ---> | lunch evolution_milletlte         |
+| (Evolution X + مجموعة الأجهزة) |      +----------+-----------+
++---------------------------+                 |
+                        +---------------------+---------------------+
+                        |                     |                     |
+                 device/samsung/         kernel/milletlte     vendor/samsung/
+                 milletlte*                                 milletlte*
 ```
 
 ## الأجهزة
@@ -159,61 +154,58 @@ Evolution X for the base manifest structure and platform repositories; LineageOS
 
 ## البدء السريع
 
-يتطلب الأمر أداة `repo` و`git`:
+تتطلب الأداة `repo` و`git`:
 
 ```bash
 repo init -u https://github.com/mohammed-abdelghani/android_manifest_milletlte.git -b evox-10
 repo sync -j$(nproc)
 ```
 
-لم تُنفَّذ هذه الأوامر في هذه البيئة (`repo` غير مثبتة). وبعد المزامنة، استخرج ملفات المورد عبر `device/samsung/milletlte/extract-files.sh` وابنِ هدف `evolution_milletlte` وفق [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building).
+لم تُنفَّذ هذه الأوامر في هذه البيئة (`repo` غير مثبتة). وبعد المزامنة، استخرج blobs المورد عبر `device/samsung/milletlte/extract-files.sh` وابنِ هدف `evolution_milletlte` وفق [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building).
 
 ## هيكل المستودع
 
 ```
 android_manifest_milletlte/
-├── default.xml              # manifest الخاص بـ Evolution X + تضمين milletlte
+├── default.xml              # manifest الخاص بـ Evolution X + تضمينات milletlte
 ├── snippets/
-│   ├── evox.xml          # تجاوزات منصة Evolution X
-│   ├── lineage.xml          # إضافات قاعدة LineageOS 18.1
-│   └── milletlte.xml       # مجموعة أجهزة milletlte
+│   └── milletlte.xml        # مجموعة أجهزة milletlte
 ├── docs/                    # وثائق المشروع
 └── scripts/                 # أدوات check-docs.sh
 ```
 
 ## تخصيص الـ manifest
 
-أضف أو ثبّت المشاريع في `snippets/milletlte.xml`؛ وأبقِ قسم milletlte مجمّعًا في نهاية ترتيب التضمين. واستخدم سمات `groups=` للتحكم في المشاريع التي تُزامَن لكل متغير بناء؛ فـ `repo sync` يحترمها عبر رايات `-g` أو مجموعة الافتراضي.
+أضف أو ثبّت المشاريع في `snippets/milletlte.xml`؛ وحافظ على تجميع قسم milletlte في نهاية ترتيب التضمين. واستخدم سمات `groups=` للتحكم في المشاريع التي تُزامَن لكل متغير بناء؛ فـ `repo sync` يحترمها عبر رايات `-g` أو مجموعة الحقول الافتراضية.
 
 ## القيود المعروفة
 
-- لم تُنفَّذ `repo sync`؛ فشجرة المشاريع الكاملة كبيرة وتتطلب مساحة قرص كبيرة.
-- يستخدم الجهاز البعيد `github` جلبًا نسبيًا (`..`) يُحَل بالنسبة إلى رابط هذا المستودع على GitHub؛ والاستنساخ من مكان آخر يتطلب تعديل رابط الجلب.
-- تبعيات دعم العتاد منشورة على فروع `lineage-17.1` فقط في المنبع؛ وهي مثبتة صراحة في `snippets/milletlte.xml`.
-- لم يُتحقق مما إذا كانت الشجرة الناتجة تبني صورة Evolution X قابلة للإقلاع لـ `milletlte`؛ فأشجار الأجهزة مشتقة من نقل LineageOS 18.1.
+- لم تُنفَّذ `repo sync`؛ فمجموعة الأشجار كبيرة وتتطلب مساحة قرص كبيرة.
+- تبعيات دعم العتاد منشورة على فروع `lineage-17.1`/`lineage-18.1` فقط في المنبع؛ وهي مثبتة صراحة في `snippets/milletlte.xml`.
+- ما إذا كانت الشجرة الناتجة تبني صورة Evolution X قابلة للإقلاع لـ `milletlte` غير متحقق؛ فالأشجار الجهازية مشتقة من منقول LineageOS.
 
 ## السلامة وإخلاء المسؤولية
 
-`repo sync` تكتب فقط داخل مجلد الوجهة؛ ولا تمس عتاد الجهاز. أما البناء والفلاش فيمسّان العتاد — اتبع تحذيرات وثائق مستودعات الجهاز.
+`repo sync` تكتب فقط داخل مجلد الوجهة؛ ولا تمس عتاد الجهاز. أما البناء والفلاش فيفعلان — اتبع التحذيرات في وثائق مستودعات الجهاز.
 
 ## فهرس الوثائق
 
 | الوثيقة | الوصف |
 | ------- | ----- |
-| [docs/01-architecture.md](docs/01-architecture.md) | هيكل الـ manifest: الأجهزة البعيدة والمراجعات والأجزاء ومجموعة مشاريع milletlte |
+| [docs/01-architecture.md](docs/01-architecture.md) | هيكل الـ manifest: الأجهزة البعيدة والمراجعات والـ snippets ومجموعة مشاريع milletlte |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | كيفية المساهمة وإرسال التصحيحات |
 | [SECURITY.md](SECURITY.md) | كيفية الإبلاغ عن الثغرات الأمنية |
 
 ## المساهمة والإبلاغ الأمني
 
-تُقدَّم المساهمات كطلبات سحب إلى مستودع GitHub (`github.com/mohammed-abdelghani/android_manifest_milletlte`). راجع [CONTRIBUTING.md](CONTRIBUTING.md) و[SECURITY.md](SECURITY.md).
+تُقدَّم المساهمات كطلبات سحب إلى مستودع GitHub ‏(`github.com/mohammed-abdelghani/android_manifest_milletlte`). راجع [CONTRIBUTING.md](CONTRIBUTING.md) و[SECURITY.md](SECURITY.md).
 
 ## الترخيص
 
-ملفات manifest XML بلا ترويسات ترخيص؛ وتُقدَّم هذه الوثائق بموجب Apache-2.0، اتساقًا مع اصطلاح manifest الخاص بـ Evolution X في المنبع. والمشاريع المدرجة في الـ manifest تحمل تراخيصها الخاصة.
+ملفات manifest بصيغة XML لا تحمل ترويسات ترخيص؛ وهذه الوثائق مقدمة بموجب Apache-2.0 اتساقًا مع اصطلاح manifest المنبع الخاص بـ Evolution X. والمشاريع المدرجة في الـ manifest تحمل تراخيصها الخاصة.
 
 ## الاعتمادات
 
-Evolution X لبنية الـ manifest الأساسية ومستودعات المنصة؛ وLineageOS للقاعدة 18.1 التي يُشتق منها النقل؛ ومستودعات أجهزة milletlte للمشاريع الخاصة بالجهاز.
+Evolution X لهيكل الـ manifest الأساسي ومستودعات المنصة؛ وLineageOS للقاعدة التي يُشتق منها المنقول؛ ومستودعات أجهزة milletlte للمشاريع الخاصة بالجهاز.
 
 </div>
