@@ -13,7 +13,7 @@
 | `github` | `https://github.com/` | — | — |
 | `device-mirrors` | `https://github.com/` | — | — |
 
-The `<default>` element sets `revision="refs/heads/main"`, `remote="github", `sync-c="true"`, `sync-j="4"`, mirroring the upstream Android manifest convention; projects that need a different base override `revision` per project or in the included snippets.
+The `<default>` element sets `revision="refs/heads/main"`, `remote="github"`, `sync-c="true"`, `sync-j="4"`, mirroring the upstream Android manifest convention; projects that need a different base override `revision` per project or in the included snippets.
 
 ## Includes and hooks
 
