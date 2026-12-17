@@ -15,7 +15,7 @@
 | `e` | `https://gitlab.e.foundation` | — | refs/heads/v1-r |
 | `e-priv` | `ssh://git@gitlab.e.foundation:2222` | — | refs/heads/v1-r |
 
-The `<default>` element sets `revision="refs/heads/lineage-18.1"`, `remote="github", `sync-c="true"`, `sync-j="4"`, mirroring the upstream /e/OS manifest convention; projects that need a different base override `revision` per project or in the included snippets.
+The `<default>` element sets `revision="refs/heads/lineage-18.1"`, `remote="github"`, `sync-c="true"`, `sync-j="4"`, mirroring the upstream /e/OS manifest convention; projects that need a different base override `revision` per project or in the included snippets.
 
 ## Includes and hooks
 

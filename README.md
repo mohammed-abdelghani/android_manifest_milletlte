@@ -24,7 +24,7 @@ This repository contains the `repo`-tool manifest for a /e/OS (Android 11) sourc
 
 - /e/OS platform sources via the included snippet files (`snippets/lineage.xml`; `snippets/eos.xml`).
 - Milletlte device set on `eos-11` branches: device trees, kernel, and vendor repositories.
-- Hardware support dependencies (`msm8226-common`, `qcom-common`, `hardware/samsung`, `timekeep`) pinned to `refs/heads/eos-11`, `refs/heads/lineage-18.1`.
+- Hardware support dependencies (`msm8226-common`, `qcom-common`, `hardware/samsung`, `timekeep`) pinned to `refs/heads/lineage-18.1`.
 
 See [docs/01-architecture.md](docs/01-architecture.md) for the manifest structure.
 
@@ -126,7 +126,7 @@ The manifest XML files carry no license headers; this documentation is provided 
 
 - مصادر منصة /e/OS عبر ملفات snippets المضمّنة (`snippets/lineage.xml`; `snippets/eos.xml`).
 - مجموعة أجهزة milletlte على فروع `eos-11`: أشجار الأجهزة والنواة ومستودعات المورد.
-- تبعيات دعم العتاد ‏(`msm8226-common` و`qcom-common` و`hardware/samsung` و`timekeep`) مثبتة على `refs/heads/eos-11`, `refs/heads/lineage-18.1`.
+- تبعيات دعم العتاد ‏(`msm8226-common` و`qcom-common` و`hardware/samsung` و`timekeep`) مثبتة على `refs/heads/lineage-18.1`.
 
 راجع [docs/01-architecture.md](docs/01-architecture.md) لهيكل الـ manifest.
 
