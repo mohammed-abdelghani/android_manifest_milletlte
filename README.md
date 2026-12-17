@@ -13,7 +13,7 @@ Repo manifest for building ArrowOS 11 on the Samsung Galaxy Tab 4 8.0 LTE (mille
 
 ## Overview
 
-This repository contains the `repo`-tool manifest for a ArrowOS 11 (Android 11) source tree for `milletlte`. `default.xml` mirrors the upstream ArrowOS 11 manifest and includes `snippets/milletlte.xml`, which pulls the Samsung device trees, the milletlte kernel, and the vendor repositories from `github.com/mohammed-abdelghani` on their `arrowos-11` branches, plus the hardware-support dependencies from the LineageOS mirrors. Each branch of this repository carries the matching upstream ROM manifest (`main` is the generic Android manifest; the other branches mirror their respective upstream manifests).
+This repository contains the `repo`-tool manifest for an ArrowOS 11 (Android 11) source tree for `milletlte`. `default.xml` mirrors the upstream ArrowOS 11 manifest and includes `snippets/milletlte.xml`, which pulls the Samsung device trees, the milletlte kernel, and the vendor repositories from `github.com/mohammed-abdelghani` on their `arrowos-11` branches, plus the hardware-support dependencies from the LineageOS mirrors. Each branch of this repository carries the matching upstream ROM manifest (`main` is the generic Android manifest; the other branches mirror their respective upstream manifests).
 
 ## Status and verification scope
 
