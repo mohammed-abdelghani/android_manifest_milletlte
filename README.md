@@ -13,7 +13,7 @@ Repo manifest for building Android on the Samsung Galaxy Tab 4 8.0 LTE (milletlt
 
 ## Overview
 
-This repository contains the `repo`-tool manifest for a Android (Android 10) source tree for `milletlte`. `default.xml` mirrors the upstream Android manifest and includes `snippets/milletlte.xml`, which pulls the Samsung device trees, the milletlte kernel, and the vendor repositories from `github.com/mohammed-abdelghani` on their `main` branches, plus the hardware-support dependencies from the LineageOS mirrors. Each branch of this repository carries the matching upstream ROM manifest (`main` is the generic Android manifest; the other branches mirror their respective upstream manifests).
+This repository contains the `repo`-tool manifest for an Android (Android 10) source tree for `milletlte`. `default.xml` mirrors the upstream Android manifest and includes `default.xml (inline entries)`, which pulls the Samsung device trees, the milletlte kernel, and the vendor repositories from `github.com/mohammed-abdelghani` on their `main` branches, plus the hardware-support dependencies from the LineageOS mirrors. Each branch of this repository carries the matching upstream ROM manifest (`main` is the generic Android manifest; the other branches mirror their respective upstream manifests).
 
 ## Status and verification scope
 
@@ -24,7 +24,7 @@ This repository contains the `repo`-tool manifest for a Android (Android 10) sou
 
 - Android platform sources via the included snippet files (`default.xml`).
 - Milletlte device set on `main` branches: device trees, kernel, and vendor repositories.
-- Hardware support dependencies (`msm8226-common`, `qcom-common`, `hardware/samsung`, `timekeep`) pinned to per-project.
+- Hardware support dependencies (`msm8226-common`, `qcom-common`, `hardware/samsung`, `timekeep`) pinned to `refs/heads/lineage-18.1`.
 
 See [docs/01-architecture.md](docs/01-architecture.md) for the manifest structure.
 
@@ -62,19 +62,18 @@ These commands were not executed in this environment (`repo` is not installed). 
 android_manifest_milletlte/
 ├── default.xml              # Android manifest + milletlte includes
 ├── snippets/
-│   └── milletlte.xml        # milletlte device set
 ├── docs/                    # project documentation
 └── scripts/                 # check-docs.sh tooling
 ```
 
 ## Customizing the manifest
 
-Add or pin projects in `snippets/milletlte.xml`; keep the milletlte section grouped at the end of the include order. Use `groups=` attributes to control which projects sync for which build variant; `repo sync` honors them via `-g` flags or the default group set.
+Add or pin projects in `default.xml (inline entries)`; keep the milletlte section grouped at the end of the include order. Use `groups=` attributes to control which projects sync for which build variant; `repo sync` honors them via `-g` flags or the default group set.
 
 ## Known limitations
 
 - `repo sync` was not executed; the full tree set is large and requires substantial disk space.
-- The hardware-support dependencies are only published on `lineage-17.1`/`lineage-18.1` branches upstream; they are pinned explicitly in `snippets/milletlte.xml`.
+- The hardware-support dependencies are only published on `lineage-17.1`/`lineage-18.1` branches upstream; they are pinned explicitly in `default.xml (inline entries)`.
 - Whether the resulting tree builds a bootable Android image for `milletlte` is unverified; the device trees derive from the LineageOS port.
 
 ## Safety and disclaimer
@@ -115,7 +114,7 @@ Android for the base manifest structure and platform repositories; LineageOS for
 
 ## نظرة عامة
 
-يحتوي هذا المستودع على ملف manifest لأداة `repo` لشجرة مصدر Android ‏(أندرويد 10)‏ الخاصة بـ `milletlte`. يعكس `default.xml` الـ manifest المنبع الخاص بـ Android ويضمّن `snippets/milletlte.xml` الذي يسحب أشجار أجهزة Samsung ومستودع نواة milletlte ومستودعات المورد من `github.com/mohammed-abdelghani` على فروع `main`، بالإضافة إلى تبعيات دعم العتاد من مرايا LineageOS. ويحمل كل فرع من فروع هذا المستودع الـ manifest المنبع المطابق (‏فرع `main` هو الـ manifest العام لأندرويد؛ وباقي الفروع تعكس manifests المنبع الخاصة بها).
+يحتوي هذا المستودع على ملف manifest لأداة `repo` لشجرة مصدر Android ‏(أندرويد 10)‏ الخاصة بـ `milletlte`. يعكس `default.xml` الـ manifest المنبع الخاص بـ Android ويضمّن `default.xml (inline entries)` الذي يسحب أشجار أجهزة Samsung ومستودع نواة milletlte ومستودعات المورد من `github.com/mohammed-abdelghani` على فروع `main`، بالإضافة إلى تبعيات دعم العتاد من مرايا LineageOS. ويحمل كل فرع من فروع هذا المستودع الـ manifest المنبع المطابق (‏فرع `main` هو الـ manifest العام لأندرويد؛ وباقي الفروع تعكس manifests المنبع الخاصة بها).
 
 ## حالة المشروع ونطاق التحقق
 
@@ -126,7 +125,7 @@ Android for the base manifest structure and platform repositories; LineageOS for
 
 - مصادر منصة Android عبر ملفات snippets المضمّنة (`default.xml`).
 - مجموعة أجهزة milletlte على فروع `main`: أشجار الأجهزة والنواة ومستودعات المورد.
-- تبعيات دعم العتاد ‏(`msm8226-common` و`qcom-common` و`hardware/samsung` و`timekeep`) مثبتة على per-project.
+- تبعيات دعم العتاد ‏(`msm8226-common` و`qcom-common` و`hardware/samsung` و`timekeep`) مثبتة على `refs/heads/lineage-18.1`.
 
 راجع [docs/01-architecture.md](docs/01-architecture.md) لهيكل الـ manifest.
 
@@ -169,19 +168,18 @@ repo sync -j$(nproc)
 android_manifest_milletlte/
 ├── default.xml              # manifest الخاص بـ Android + تضمينات milletlte
 ├── snippets/
-│   └── milletlte.xml        # مجموعة أجهزة milletlte
 ├── docs/                    # وثائق المشروع
 └── scripts/                 # أدوات check-docs.sh
 ```
 
 ## تخصيص الـ manifest
 
-أضف أو ثبّت المشاريع في `snippets/milletlte.xml`؛ وحافظ على تجميع قسم milletlte في نهاية ترتيب التضمين. واستخدم سمات `groups=` للتحكم في المشاريع التي تُزامَن لكل متغير بناء؛ فـ `repo sync` يحترمها عبر رايات `-g` أو مجموعة الحقول الافتراضية.
+أضف أو ثبّت المشاريع في `default.xml (inline entries)`؛ وحافظ على تجميع قسم milletlte في نهاية ترتيب التضمين. واستخدم سمات `groups=` للتحكم في المشاريع التي تُزامَن لكل متغير بناء؛ فـ `repo sync` يحترمها عبر رايات `-g` أو مجموعة الحقول الافتراضية.
 
 ## القيود المعروفة
 
 - لم تُنفَّذ `repo sync`؛ فمجموعة الأشجار كبيرة وتتطلب مساحة قرص كبيرة.
-- تبعيات دعم العتاد منشورة على فروع `lineage-17.1`/`lineage-18.1` فقط في المنبع؛ وهي مثبتة صراحة في `snippets/milletlte.xml`.
+- تبعيات دعم العتاد منشورة على فروع `lineage-17.1`/`lineage-18.1` فقط في المنبع؛ وهي مثبتة صراحة في `default.xml (inline entries)`.
 - ما إذا كانت الشجرة الناتجة تبني صورة Android قابلة للإقلاع لـ `milletlte` غير متحقق؛ فالأشجار الجهازية مشتقة من منقول LineageOS.
 
 ## السلامة وإخلاء المسؤولية

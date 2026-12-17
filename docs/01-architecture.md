@@ -22,14 +22,19 @@ The `<default>` element sets `revision="refs/heads/main"`, `remote="github"`, `s
 
 ## Project groups
 
-`default.xml` mixes AOSP projects (`remote="aosp"` where present), platform projects on the `github` remote, and vendor CAF groups; the included snippets add or override platform paths. `snippets/milletlte.xml` adds the milletlte device set.
+`default.xml` mixes AOSP projects (`remote="aosp"` where present), platform projects on the `github` remote, and vendor CAF groups; the included snippets add or override platform paths. `default.xml (inline entries)` adds the milletlte device set.
 
 ## Milletlte section
 
 | Path | Repository | Remote | Revision |
 | ---- | ---------- | ------ | -------- |
+| `device/samsung/msm8226-common` | `LineageOS/android_device_samsung_msm8226-common` | device-mirrors | refs/heads/lineage-18.1 |
+| `device/samsung/qcom-common` | `LineageOS/android_device_samsung_qcom-common` | device-mirrors | refs/heads/lineage-18.1 |
+| `hardware/samsung` | `LineageOS/android_hardware_samsung` | device-mirrors | refs/heads/lineage-18.1 |
+| `hardware/sony/timekeep` | `LineageOS/android_hardware_sony_timekeep` | device-mirrors | refs/heads/lineage-18.1 |
 | `device/samsung/milletlte` | `mohammed-abdelghani/android_device_samsung_milletlte` | — | refs/heads/main |
 | `device/samsung/milletlte-common` | `mohammed-abdelghani/android_device_samsung_milletlte-common` | — | refs/heads/main |
+| `kernel` | `mohammed-abdelghani/android_kernel_samsung_milletlte` | — | refs/heads/main |
 | `vendor/samsung/milletlte` | `mohammed-abdelghani/android_vendor_samsung_milletlte` | — | refs/heads/main |
 | `vendor/samsung/milletlte-common` | `mohammed-abdelghani/android_vendor_samsung_milletlte-common` | — | refs/heads/main |
 
@@ -72,8 +77,13 @@ All XML files were parsed successfully with Python's `xml.dom.minidom`. Project 
 
 | المسار | المستودع | الجهاز البعيد | المراجعة |
 | ------ | -------- | ------------- | -------- |
+| `device/samsung/msm8226-common` | `LineageOS/android_device_samsung_msm8226-common` | device-mirrors | refs/heads/lineage-18.1 |
+| `device/samsung/qcom-common` | `LineageOS/android_device_samsung_qcom-common` | device-mirrors | refs/heads/lineage-18.1 |
+| `hardware/samsung` | `LineageOS/android_hardware_samsung` | device-mirrors | refs/heads/lineage-18.1 |
+| `hardware/sony/timekeep` | `LineageOS/android_hardware_sony_timekeep` | device-mirrors | refs/heads/lineage-18.1 |
 | `device/samsung/milletlte` | `mohammed-abdelghani/android_device_samsung_milletlte` | — | refs/heads/main |
 | `device/samsung/milletlte-common` | `mohammed-abdelghani/android_device_samsung_milletlte-common` | — | refs/heads/main |
+| `kernel` | `mohammed-abdelghani/android_kernel_samsung_milletlte` | — | refs/heads/main |
 | `vendor/samsung/milletlte` | `mohammed-abdelghani/android_vendor_samsung_milletlte` | — | refs/heads/main |
 | `vendor/samsung/milletlte-common` | `mohammed-abdelghani/android_vendor_samsung_milletlte-common` | — | refs/heads/main |
 
