@@ -9,47 +9,46 @@
 
 | Remote | Fetch URL | Review | Pinned revision |
 | ------ | --------- | ------ | --------------- |
-| `github` | `..` (relative to this repository) | `review.lineageos.org` | `refs/heads/lineage-17.1` (default) |
-| `private` | `ssh://git@github.com` | — | default branch |
-| `aosp` | `https://android.googlesource.com` | `android-review.googlesource.com` | `refs/tags/android-10.0.0_r41` |
-| `evox` | `https://github.com/` | — | `refs/heads/11.0` |
-| `evox` | `https://gitlab.com/` | — | `refs/heads/11.0` |
-| `los` | `https://github.com/` | — | per-project (`refs/heads/lineage-17.1`) |
+| `aosp` | `https://android.googlesource.com` | https://android-review.googlesource.com/ | — |
+| `github` | `https://github.com/` | — | — |
+| `gitlab` | `https://gitlab.com` | — | — |
 
-The `<default>` element sets `revision="refs/heads/lineage-17.1"`, `remote="github"`, `sync-c="true"`, `sync-j="4"` — this mirrors the upstream Evolution X manifest convention. The relative `github` fetch (`..`) resolves against this repository's own URL, so project names without an org prefix map to `github.com/mohammed-abdelghani/`.
+The `<default>` element sets `revision="refs/tags/android-11.0.0_r46"`, `remote="aosp", `sync-c="true"`, `sync-j="4"`, mirroring the upstream Pixel Experience Plus manifest convention; projects that need a different base override `revision` per project or in the included snippets.
 
 ## Includes and hooks
 
-- `<include name="snippets/evox.xml" />` merges the Evolution X platform overrides.
-- `<include name="snippets/lineage.xml" />` merges the LineageOS 18.1 base additions (Evolution X builds on the LineageOS 18.1 tree).
-- `<include name="snippets/milletlte.xml" />` merges the milletlte device set (added by this project).
-- `<repo-hooks in-project="platform/tools/repohooks" enabled-list="pre-upload" />` enables the upstream pre-upload hooks.
+- `<include name="snippets/remove.xml" />`.
+- `<include name="snippets/pixel.xml" />`.
+- `<include name="snippets/pixel-extras.xml" />`.
+- `<include name="snippets/pixel-caf.xml" />`.
+- `<include name="snippets/milletlte.xml" />`.
+- `<repo-hooks in-project="platform/tools/repohooks" enabled-list="pre-upload" />` enables the upstream pre-upload hooks where present.
 
 ## Project groups
 
-`default.xml` mixes AOSP projects (`remote="aosp"`), Evolution X GitHub/GitLab repositories (`remote="github"`/`evox"`, `name="Evolution-X/..."`), LineageOS mirror projects left in place from the upstream manifest, and Qualcomm CAF groups. `snippets/evox.xml` and `snippets/lineage.xml` override or extend platform paths; `snippets/milletlte.xml` adds the device set.
+`default.xml` mixes AOSP projects (`remote="aosp"` where present), platform projects on the `github` remote, and vendor CAF groups; the included snippets add or override platform paths. `snippets/milletlte.xml` adds the milletlte device set.
 
-## Milletlte section (`snippets/milletlte.xml`)
+## Milletlte section
 
-| Path | Repository | Source |
-| ---- | ---------- | ------ |
-| `device/samsung/msm8226-common` | `LineageOS/android_device_samsung_msm8226-common` | LineageOS GitHub mirror, pinned `lineage-17.1` |
-| `device/samsung/qcom-common` | `LineageOS/android_device_samsung_qcom-common` | LineageOS GitHub mirror, pinned `lineage-17.1` |
-| `hardware/samsung` | `LineageOS/android_hardware_samsung` | LineageOS GitHub mirror, pinned `lineage-17.1` |
-| `hardware/sony/timekeep` | `LineageOS/android_hardware_sony_timekeep` | LineageOS GitHub mirror, pinned `lineage-17.1` (IR/bluetooth protocol library used by the device trees) |
-| `device/samsung/milletlte` | `android_device_samsung_milletlte` | this project's fork, `evox-10` |
-| `device/samsung/milletlte-common` | `android_device_samsung_milletlte-common` | this project's fork, `evox-10` |
-| `kernel` | `android_kernel_samsung_milletlte` | this project's fork, `evox-10` |
-| `vendor/samsung/milletlte` | `android_vendor_samsung_milletlte` | this project's fork, `evox-10` |
-| `vendor/samsung/milletlte-common` | `android_vendor_samsung_milletlte-common` | this project's fork, `evox-10` |
+| Path | Repository | Remote | Revision |
+| ---- | ---------- | ------ | -------- |
+| `device/samsung/msm8226-common` | `LineageOS/android_device_samsung_msm8226-common` | github | refs/heads/lineage-18.1 |
+| `device/samsung/qcom-common` | `LineageOS/android_device_samsung_qcom-common` | github | refs/heads/lineage-18.1 |
+| `hardware/samsung` | `LineageOS/android_hardware_samsung` | github | refs/heads/lineage-18.1 |
+| `hardware/sony/timekeep` | `LineageOS/android_hardware_sony_timekeep` | github | refs/heads/lineage-18.1 |
+| `device/samsung/milletlte` | `mohammed-abdelghani/android_device_samsung_milletlte` | github | refs/heads/pe-11 |
+| `device/samsung/milletlte-common` | `mohammed-abdelghani/android_device_samsung_milletlte-common` | github | refs/heads/pe-11 |
+| `kernel` | `mohammed-abdelghani/android_kernel_samsung_milletlte` | github | refs/heads/pe-11 |
+| `vendor/samsung/milletlte` | `mohammed-abdelghani/android_vendor_samsung_milletlte` | github | refs/heads/pe-11 |
+| `vendor/samsung/milletlte-common` | `mohammed-abdelghani/android_vendor_samsung_milletlte-common` | github | refs/heads/pe-11 |
 
 ## Sync behavior
 
-`repo init -u <this repo> -b evox-10` checks out every project at the manifest's resolved revisions; `repo sync -j4` (per `sync-j`) fetches them. Projects with `clone-depth="1"` are shallow clones. `copyfile`/`linkfile` elements inside `<project>` create top-level links such as `build/envsetup.sh`.
+`repo init -u <this repo> -b pe-11` checks out every project at the manifest's resolved revisions; `repo sync -j4` fetches them. Projects with `clone-depth="1"` are shallow clones. `copyfile`/`linkfile` elements inside `<project>` create top-level links such as `build/envsetup.sh`.
 
 ## Verification performed
 
-All four XML files were parsed successfully with Python's `xml.dom.minidom`. Project counts: `default.xml` contains 725 `<project>` entries, `snippets/evox.xml` 104, `snippets/lineage.xml` 145, and `snippets/milletlte.xml` 9.
+All XML files were parsed successfully with Python's `xml.dom.minidom`. Project counts: `default.xml` contains 792 `<project>` entries; `snippets/milletlte.xml` 9, `snippets/pixel-caf.xml` 64, `snippets/pixel-extras.xml` 28, `snippets/pixel.xml` 91, `snippets/remove.xml` 0 respectively.
 
 ---
 
@@ -61,48 +60,47 @@ All four XML files were parsed successfully with Python's `xml.dom.minidom`. Pro
 
 ## الأجهزة البعيدة (`default.xml`)
 
-| الجهاز البعيد | رابط الجلب | المراجعة المثبتة |
-| ------------- | ---------- | --------------- |
-| `github` | `..` (‏نسبي إلى هذا المستودع) | `refs/heads/lineage-17.1` (‏افتراضي) |
-| `private` | `ssh://git@github.com` | الفرع الافتراضي |
-| `aosp` | `https://android.googlesource.com` | `refs/tags/android-10.0.0_r41` |
-| `evox` | `https://github.com/` | `refs/heads/11.0` |
-| `evox` | `https://gitlab.com/` | `refs/heads/11.0` |
-| `los` | `https://github.com/` | لكل مشروع (`refs/heads/lineage-17.1`) |
+| الجهاز البعيد | رابط الجلب | المراجعة |
+| ------------- | ---------- | -------- |
+| `aosp` | `https://android.googlesource.com` | — |
+| `github` | `https://github.com/` | — |
+| `gitlab` | `https://gitlab.com` | — |
 
-يضبط عنصر `<default>` القيم `revision="refs/heads/lineage-17.1"` و`remote="github"` و`sync-c="true"` و`sync-j="4"` — وهذا يعكس اصطلاح manifest الخاص بـ Evolution X في المنبع. ويُحَل جلب `github` النسبي (`..`) بالنسبة إلى رابط هذا المستودع نفسه، لذا تُحَل أسماء المشاريع بلا بادئة org إلى `github.com/mohammed-abdelghani/`.
+يضبط عنصر `<default>` القيم `revision="refs/tags/android-11.0.0_r46"` و`remote="aosp"` و`sync-c="true"` و`sync-j="4"`، معكوسًا اصطلاح manifest المنبع الخاص بـ Pixel Experience Plus؛ فالمشاريع التي تحتاج قاعدة مختلفة تتجاوز `revision` لكل مشروع أو في الـ snippets المضمّنة.
 
 ## التضمينات والخطافات
 
-- `<include name="snippets/evox.xml" />` يدمج تجاوزات منصة Evolution X.
-- `<include name="snippets/lineage.xml" />` يدمج إضافات قاعدة LineageOS 18.1 (‏فبناء Evolution X يقوم على شجرة LineageOS 18.1).
-- `<include name="snippets/milletlte.xml" />` يدمج مجموعة أجهزة milletlte (‏أضافها هذا المشروع).
-- `<repo-hooks in-project="platform/tools/repohooks" enabled-list="pre-upload" />` يفعّل خطافات pre-upload المنبعية.
+- `<include name="snippets/remove.xml" />`.
+- `<include name="snippets/pixel.xml" />`.
+- `<include name="snippets/pixel-extras.xml" />`.
+- `<include name="snippets/pixel-caf.xml" />`.
+- `<include name="snippets/milletlte.xml" />`.
+- `<repo-hooks in-project="platform/tools/repohooks" enabled-list="pre-upload" />` يفعّل خطافات pre-upload المنبعية حيثما وُجدت.
 
 ## مجموعات المشاريع
 
-يمزج `default.xml` مشاريع AOSP (`remote="aosp"`) ومستودعات Evolution X على GitHub/GitLab (`remote="github"`/`evox"`، `name="Evolution-X/..."`) ومشاريع مرايا LineageOS المتبقية من manifest المنبع ومجموعات Qualcomm CAF. وتتجاوز `snippets/evox.xml` و`snippets/lineage.xml` مسارات المنصة أو توسّعها؛ وتضيف `snippets/milletlte.xml` مجموعة الأجهزة.
+يمزج `default.xml` مشاريع AOSP ‏(`remote="aosp"` حيثما وُجد) ومشاريع المنصة على جهاز `github` ومجموعات CAF للبائعين؛ وتضيف الـ snippets المضمّنة مسارات المنصة أو تتجاوزها. وتضيف `snippets/milletlte.xml` مجموعة أجهزة milletlte.
 
-## قسم milletlte (`snippets/milletlte.xml`)
+## قسم milletlte
 
-| المسار | المستودع | المصدر |
-| ------ | -------- | ------ |
-| `device/samsung/msm8226-common` | `LineageOS/android_device_samsung_msm8226-common` | مرآة LineageOS على GitHub، مثبتة على `lineage-17.1` |
-| `device/samsung/qcom-common` | `LineageOS/android_device_samsung_qcom-common` | مرآة LineageOS على GitHub، مثبتة على `lineage-17.1` |
-| `hardware/samsung` | `LineageOS/android_hardware_samsung` | مرآة LineageOS على GitHub، مثبتة على `lineage-17.1` |
-| `hardware/sony/timekeep` | `LineageOS/android_hardware_sony_timekeep` | مرآة LineageOS على GitHub، مثبتة على `lineage-17.1` (‏مكتبة بروتوكول IR/بلوتوث تستخدمها أشجار الأجهزة) |
-| `device/samsung/milletlte` | `android_device_samsung_milletlte` | فرع هذا المشروع، `evox-10` |
-| `device/samsung/milletlte-common` | `android_device_samsung_milletlte-common` | فرع هذا المشروع، `evox-10` |
-| `kernel` | `android_kernel_samsung_milletlte` | فرع هذا المشروع، `evox-10` |
-| `vendor/samsung/milletlte` | `android_vendor_samsung_milletlte` | فرع هذا المشروع، `evox-10` |
-| `vendor/samsung/milletlte-common` | `android_vendor_samsung_milletlte-common` | فرع هذا المشروع، `evox-10` |
+| المسار | المستودع | الجهاز البعيد | المراجعة |
+| ------ | -------- | ------------- | -------- |
+| `device/samsung/msm8226-common` | `LineageOS/android_device_samsung_msm8226-common` | github | refs/heads/lineage-18.1 |
+| `device/samsung/qcom-common` | `LineageOS/android_device_samsung_qcom-common` | github | refs/heads/lineage-18.1 |
+| `hardware/samsung` | `LineageOS/android_hardware_samsung` | github | refs/heads/lineage-18.1 |
+| `hardware/sony/timekeep` | `LineageOS/android_hardware_sony_timekeep` | github | refs/heads/lineage-18.1 |
+| `device/samsung/milletlte` | `mohammed-abdelghani/android_device_samsung_milletlte` | github | refs/heads/pe-11 |
+| `device/samsung/milletlte-common` | `mohammed-abdelghani/android_device_samsung_milletlte-common` | github | refs/heads/pe-11 |
+| `kernel` | `mohammed-abdelghani/android_kernel_samsung_milletlte` | github | refs/heads/pe-11 |
+| `vendor/samsung/milletlte` | `mohammed-abdelghani/android_vendor_samsung_milletlte` | github | refs/heads/pe-11 |
+| `vendor/samsung/milletlte-common` | `mohammed-abdelghani/android_vendor_samsung_milletlte-common` | github | refs/heads/pe-11 |
 
 ## سلوك المزامنة
 
-`repo init -u <this repo> -b evox-10` يهيّئ كل مشروع عند المراجعات المحلولة في الـ manifest؛ و`repo sync -j4` (‏وفق `sync-j`) يجلبها. المشاريع ذات `clone-depth="1"` استنساخ سطحي. وعناصر `copyfile`/`linkfile` داخل `<project>` تنشئ روابط على المستوى الأعلى مثل `build/envsetup.sh`.
+`repo init -u <هذا المستودع> -b pe-11` يهيّئ كل مشروع عند المراجعات المحلولة في الـ manifest؛ و`repo sync -j4` يجلبها. المشاريع ذات `clone-depth="1"` استنساخ سطحي. وعناصر `copyfile`/`linkfile` داخل `<project>` تنشئ روابط على المستوى الأعلى مثل `build/envsetup.sh`.
 
 ## التحقق المنفَّذ
 
-حُلّت ملفات XML الأربعة بنجاح عبر `xml.dom.minidom` في Python. أعداد المشاريع: يحتوي `default.xml` على 725 مدخل `<project>`، و`snippets/evox.xml` على 104، و`snippets/lineage.xml` على 145، و`snippets/milletlte.xml` على 9.
+حُلّت ملفات XML كلها بنجاح عبر `xml.dom.minidom` في Python. أعداد المشاريع: يحتوي `default.xml` على 792 مدخل `<project>`؛ `snippets/milletlte.xml` 9، `snippets/pixel-caf.xml` 64، `snippets/pixel-extras.xml` 28، `snippets/pixel.xml` 91، `snippets/remove.xml` 0 على التوالي.
 
 </div>
